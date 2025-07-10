@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+</head>
+<body>
+    
+    <div id="libraryContainer"></div>
+    
+    <button id="hobbit">Hobbit</button>
+    <button id="fightClub">Fight Club</button>
+    <button id="dune">Dune</button>
+
+    <button id="addBookModalButton">Add Book</button>
+    <div id="addBookModal" class="modal">
+        <div class="modalContent">
+         <form id="bookForm">   
+            
+            <span class="close">&times;</span>
+
+            <label for="title">Title: </label>
+            <input type="text" id="title" name="title" required>
+
+            <label for="author">Author: </label>
+            <input type="text" id="author" name="author" required>
+
+            <label for="pages">Pages: </label>
+            <input type="text" id="pages" name="pages" required>
+
+            <label for="read">Read?: </label>
+            <input type="checkbox" id="read" name="read" required>
+            
+
+            <button type="submit">Submit Form</button>
+        </form>
+
+        </div>
+    </div>
+
+
+
+    <script src="javascript.js"></script>
+</body>
+</html>
