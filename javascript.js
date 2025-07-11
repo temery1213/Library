@@ -1,23 +1,3 @@
-//Buttons//
-let hobbitButton = document.getElementById('hobbit');
-hobbitButton.addEventListener('click', function() { 
-    Hobbit.bookCheck();
-
-});
-
-let fightclubButton = document.getElementById('fightClub');
-fightclubButton.addEventListener('click', function() { 
-    fightClub.bookCheck();
-
-});
-
-let duneButton = document.getElementById('dune');
-duneButton.addEventListener('click', function() { 
-    Dune.bookCheck();
-
-});
-//
-
 /* Modal */
 const modal = document.getElementById('addBookModal');
 const span = document.getElementsByClassName('close')[0];
@@ -41,7 +21,7 @@ bookForm.addEventListener('submit', function (e) {
 
 let addBookModalButton = document.getElementById('addBookModalButton');
 addBookModalButton.onclick = function() {
-    modal.style.display = 'block';
+    modal.style.display = 'flex';
 }
 
 span.onclick = function() {
@@ -63,13 +43,6 @@ function addBookToLibrary(book) {
     myLibrary.push(book);
 };
 
-
-
-
-
-
-
-
 function createBookDiv(book) {
 const container = document.createElement('div');
 container.classList.add('bookCard');
@@ -79,8 +52,8 @@ container.innerHTML = `
 <div class='libraryBook'>
 <h3>${book.title}</h3>
 <p>${book.author}</p>
-<p>${book.pages}</p>
-<p>${book.read ? 'Yes' : 'No'}</p>
+<p>${book.pages} pages</p>
+<p>Read? ${book.read ? 'Yes' : 'No'}</p>
 </div>
 `;
 
@@ -115,9 +88,14 @@ function Book(title, author, pages, read) {
     const fightClub = new Book ('Fight Club', 'Chuck Palahniuk', 224, false);
     addBookToLibrary(fightClub);
 
-    myLibrary.forEach(book => book.bookCheck());
+    addBookToLibrary(Dune);
+    addBookToLibrary(Hobbit);
+    addBookToLibrary(fightClub);
 
-    //myLibrary.forEach(book => book.createBookDiv());
+    myLibrary.forEach(book => {
+    createBookDiv(book);
+    book.bookCheck();
+});
 
 //
     
