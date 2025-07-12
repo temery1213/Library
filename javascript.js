@@ -44,22 +44,38 @@ function addBookToLibrary(book) {
 };
 
 function createBookDiv(book) {
-const container = document.createElement('div');
-container.classList.add('bookCard');
+  const container = document.createElement('div');
+  container.classList.add('bookCard');
 
-container.innerHTML = `
+  container.innerHTML = `
+    <div class='libraryBook'>
+      <button class="deleteBook">x</button>
+      <h3>${book.title}</h3>
+      <p>${book.author}</p>
+      <p>${book.pages} pages</p>
+      <p>Read?</p>
+      
+<label class="switch">
+  <input type="checkbox" ${book.read ? 'checked' : ''}>
+  <span class="slider round"></span>
+</label>
+    </div>
+  `;
 
-<div class='libraryBook'>
-<h3>${book.title}</h3>
-<p>${book.author}</p>
-<p>${book.pages} pages</p>
-<p>Read? ${book.read ? 'Yes' : 'No'}</p>
-</div>
-`;
+  // Append the container to the DOM
+  document.getElementById('libraryContainer').appendChild(container);
 
+  // Add event listener to delete button
+  const deleteBtn = container.querySelector('.deleteBook');
+  deleteBtn.addEventListener('click', function () {
+    container.remove();
+    const index = myLibrary.findIndex(b => b.id === book.id);
+  if (index !== -1) {
+    myLibrary.splice(index, 1);
+  }
+  });
+}
 
-document.getElementById('libraryContainer').appendChild(container);
-};
 
 /* Create book */
 function Book(title, author, pages, read) {
@@ -80,13 +96,9 @@ function Book(title, author, pages, read) {
 
 /* Books */
     const Dune = new Book ('Dune', 'Frank Herbert', 412, true);
-    addBookToLibrary(Dune);
-
     const Hobbit = new Book ('The Hobbit', 'J.R.R. Tolkein', 320, true);
-    addBookToLibrary(Hobbit);
-
     const fightClub = new Book ('Fight Club', 'Chuck Palahniuk', 224, false);
-    addBookToLibrary(fightClub);
+    
 
     addBookToLibrary(Dune);
     addBookToLibrary(Hobbit);
