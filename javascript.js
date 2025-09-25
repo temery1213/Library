@@ -78,21 +78,20 @@ function createBookDiv(book) {
 
 
 /* Create book */
-function Book(title, author, pages, read) {
-    if (!new.target) {
-        throw Error ("Use new to call constructor")
-    }
+class Book {
+  constructor(title, author, pages, read) {
     this.title = title;
     this.author = author;
     this.pages = pages;
     this.read = read;
     this.id = self.crypto.randomUUID();
 }
+bookCheck() {
+  console.log(`${this.title} by ${this.author}, Pages ${this.pages}, Read? ${this.read}, ID: ${this.id}`);
+}
+}
 
-    Book.prototype.bookCheck = function() {
-       
-        console.log(`${this.title} by ${this.author}, Pages ${this.pages}, Read? ${this.read}, ID: ${this.id}`);
-    }
+   
 
 /* Books */
     const Dune = new Book ('Dune', 'Frank Herbert', 412, true);
